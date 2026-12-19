@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad · Brutus: Idle Arena</title>
+<!--
+  DRAFT, 2026-12-14. Made from cargo-sort's published policy (store/privacy/index.html there) and
+  checked against this game's build: the debug APK of 2026-12-14 (AdMob through the Google Mobile
+  Ads Next-Gen SDK 1.4.0 and UMP, GameAnalytics 3.2.0, Google Play Billing 8.3.0) and the code in
+  autoloads/ads_admob.gd, autoloads/analytics.gd, autoloads/iap.gd and ui/settings_sheet.gd.
+
+  BEFORE PUBLISHING (LAUNCH.md, L3):
+  * The name (2026-12-19; was "House of Brutus" from 2026-12-16): "Brutus" in both sections, the
+    store titles "Brutus: Arena Idle" (es) and "Brutus: Idle Arena" (en, the <title>) at the first
+    mention (NAMES.md).
+  * The controller line says "Duka Games (independent developer)" in both languages: exactly what
+    cargo-sort's published policy says (dukagamesdev.github.io/cargo-sort/privacy/, read 2026-12-16;
+    its repo copy still has the {{LEGAL_NAME_...}} token this draft had). If the Play trader
+    declaration shows a legal name other than "Duka Games", add it to BOTH games' pages the same way
+    ("Duka Games, the trading name of <name>").
+  * The age line (16 and over, sections 8) must match the target audience chosen in Play Console
+    (LAUNCH.md P5) and the ad rating cap (core/ad_config.gd MAX_AD_CONTENT_RATING = "PG").
+  * Publish the terms page next to this one (brutus/terms/), or remove the two "../terms/"
+    links.
+  * Publish signed in as dukagamesdev (the workspace login cannot push to that repo):
+    store/privacy/index.html -> brutus/privacy/index.html in dukagamesdev/dukagamesdev.github.io
+    (https://dukagamesdev.github.io/brutus/privacy/, the URL store/listing/*.md and deploy.cfg give),
+    before the release build ships (deploy.cfg's privacy_url already points there, 2026-12-19).
+  * The settings labels below are the game's own (English only): Shop > Settings >
+    "Privacy options" and "Share play data". Keep them in step with ui/settings_sheet.gd.
+
+  THE LADDER ON ANDROID IS GOOGLE PLAY GAMES SERVICES (2026-12-16, PGS_SETUP.md): the rows
+  "Google Play Games" in section 2, the legal-basis, choices, retention and third-party lines below
+  are for it. What the game itself sends (autoloads/play_games.gd, net/ladder_client.gd): only while
+  the player is signed in to Play Games, two leaderboard scores (the champion's trophies and power);
+  no id or name of ours. What the Play Games SDK collects on its own is Google's to state: before
+  publishing, re-read Google's "Play Games Services" data-safety page and the SDK's entry in Google
+  Play SDK Index, and correct the row and LAUNCH.md's Data safety answers to match. A build whose
+  deploy.cfg has no [play_games] app_id carries no Play Games at all; the rows then stay true (they
+  apply only to a signed-in player) but can be dropped.
+  The web build's ladder (the arcade server) is not in this policy: that build is not distributed
+  through Play. No server of ours receives anything from the Android game.
+  IF A BUILD EVER SHIPS A LADDER SERVER OF OUR OWN, add a row to the table in section 2 of both
+  languages, a retention line and a Data safety line, before that build is uploaded:
+    EN: "Our ladder server (Duka Games) | A random player id the game creates, your champion's
+        generated name and school name, power, trophies, level, look, gear summary, stage and
+        chapter; the IP address of each request | Showing the ladder to every player, and limiting
+        abuse (requests per address). Kept while you appear on the ladder, then deleted after
+        {{N}} weeks without a submission."
+    ES: the same, translated.
+-->
+<style>
+  :root { color-scheme: light dark; --ink: #1c2330; --muted: #5b6577; --bg: #ffffff; --line: #e3e7ee; --accent: #6b2e7e; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #e6e9ef; --muted: #9aa4b5; --bg: #140d1c; --line: #2e2540; --accent: #d9a6f0; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+  p, li { color: var(--ink); }
+  .muted { color: var(--muted); font-size: .95rem; }
+  nav { margin: 16px 0 28px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .95rem; }
+  nav a { color: var(--accent); text-decoration: none; margin-right: 18px; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  section + section { margin-top: 48px; padding-top: 24px; border-top: 2px solid var(--line); }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  td, th { text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+
+<nav><a href="#es">Español</a><a href="#en">English</a><a href="../terms/">Condiciones · Terms</a></nav>
+
+<!-- ======================================================================= -->
+<section id="es">
+<h1>Política de privacidad · Brutus</h1>
+<p class="muted">Duka Games · Última actualización: 14 de diciembre de 2026</p>
+
+<p>Brutus: Arena Idle es un juego gratuito para Android, para mayores de 16 años, financiado con anuncios y con compras opcionales dentro de la aplicación. Esta política explica qué datos se tratan cuando juegas, quién los trata y qué opciones tienes. El juego no requiere cuenta, no pide tu nombre ni tu correo electrónico, y no envía tu partida a ningún servidor nuestro: tu progreso se guarda únicamente en tu dispositivo. El juego está en inglés, así que abajo citamos sus menús con su nombre en inglés.</p>
+
+<h2>1. Responsable</h2>
+<p>Duka Games (desarrollador independiente). Contacto para cualquier cuestión sobre privacidad: <strong>dukagamesdev@gmail.com</strong>.</p>
+
+<h2>2. Datos que se tratan y con qué fin</h2>
+<p>No recogemos datos personales directamente. Los servicios de terceros integrados en el juego tratan los siguientes datos:</p>
+<div class="table-wrap"><table>
+<tr><th>Servicio</th><th>Datos</th><th>Finalidad</th></tr>
+<tr><td>Google AdMob (Google LLC), con el SDK de Google Mobile Ads (Next-Gen) y la plataforma de mensajes de usuario (UMP) de Google</td><td>Dirección IP y la ubicación aproximada que se deduce de ella; identificadores del dispositivo, incluidos el identificador de publicidad de Android y el identificador del conjunto de aplicaciones (app set ID); interacciones con la aplicación y con los anuncios (apertura de la app, toques, vídeos vistos); información de diagnóstico (tiempo de arranque, bloqueos, consumo de energía); modelo del dispositivo y versión del sistema; tus elecciones de consentimiento</td><td>Pedir tu consentimiento donde la ley lo exige, mostrar anuncios y medir su rendimiento, analítica publicitaria y prevención del fraude y de usos indebidos. Con tu consentimiento en el EEE, el Reino Unido y Suiza, anuncios personalizados. Google recibe estos datos (se comparten con Google) y los trata también según su propia política.</td></tr>
+<tr><td>GameAnalytics (GameAnalytics ApS, Dinamarca)</td><td>Un identificador aleatorio que el propio SDK genera en tu dispositivo; el identificador del conjunto de aplicaciones de Android (app set ID), que Android solo comparte entre las apps de un mismo desarrollador en tu dispositivo (<strong>nunca el identificador de publicidad</strong>); modelo, fabricante y versión del sistema del dispositivo; país aproximado, estimado a partir de la dirección IP; eventos de juego (etapas y capítulos de la campaña empezados y superados, gemas y bronce ganados y gastados y en qué, anuncios pedidos, vistos y recompensados, compras con su producto y precio); rendimiento (fotogramas por segundo, memoria) y diagnósticos de errores (por ejemplo, que un anuncio no se haya podido cargar); el grupo de configuración de anuncios asignado a la instalación</td><td>Entender cómo se juega, equilibrar la dificultad y la economía, medir los ingresos y corregir errores. GameAnalytics trata estos datos por encargo nuestro (encargado del tratamiento). Solo se envían con tu consentimiento en el EEE, el Reino Unido y Suiza, y nunca mientras el interruptor <em>Shop → Settings → Share play data</em> esté en <em>Off</em> (sección 3).</td></tr>
+<tr><td>Google Play Billing (Google LLC)</td><td>Identificador del producto comprado y token de la compra</td><td>Entregar lo que has comprado y restaurarlo si reinstalas. El pago lo gestiona Google Play; nunca vemos tus datos de pago.</td></tr>
+<tr><td>Servicios de juego de Google Play / Google Play Juegos (Google LLC), solo si has iniciado sesión en Google Play Juegos</td><td>Tu perfil de Google Play Juegos (tu identificador de jugador, tu nombre de jugador y tu avatar) y las dos puntuaciones que el juego envía a sus clasificaciones: los trofeos y el poder de tu campeón. El SDK de Google Play Juegos recoge además, por su cuenta, datos para funcionar y proteger el servicio (por ejemplo, identificadores del dispositivo y diagnósticos), según la política de Google.</td><td>Las clasificaciones mundiales del juego: los demás jugadores ven tu nombre y tu avatar de Google Play Juegos junto a tus puntuaciones, y tú ves tu posición. Google es responsable de tu perfil de Google Play Juegos y de las clasificaciones y los trata según su propia política. Si no inicias sesión, el juego no envía nada a Google Play Juegos y muestra una clasificación de práctica que solo existe en tu dispositivo. Nosotros no recibimos estos datos en ningún servidor propio.</td></tr>
+</table></div>
+<p>Además, el juego guarda en tu dispositivo (y solo ahí) tu progreso, tus compras, tus ajustes, tus preferencias de consentimiento, un identificador aleatorio de jugador y el nombre que el juego genera para tu campeón.</p>
+
+<h2>3. Consentimiento y el interruptor de analíticas</h2>
+<ul>
+<li><strong>En el EEE, el Reino Unido y Suiza</strong>, al abrir el juego por primera vez aparece el formulario de consentimiento de Google (User Messaging Platform), antes de que se pida ningún anuncio. AdMob solo muestra anuncios personalizados si los aceptas; si no, Google puede mostrar anuncios no personalizados o limitados. GameAnalytics no envía nada hasta que hayas aceptado en ese formulario el almacenamiento de información en tu dispositivo y el acceso a ella; si no lo aceptas, el juego no le envía ningún dato.</li>
+<li><strong>Fuera de esas regiones</strong>, las analíticas están activadas por defecto y puedes desactivarlas cuando quieras.</li>
+<li><strong>En cualquier país</strong> puedes poner en <em>Off</em> el interruptor <em>Shop → Settings → Share play data</em>. Al hacerlo, el juego deja de enviar datos a GameAnalytics en ese mismo momento y no le envía ninguno mientras siga en <em>Off</em>, aunque hayas dado tu consentimiento. Lo que ya se hubiera enviado antes no se borra con el interruptor (para eso, consulta la sección 10). Puedes volver a activarlo en el mismo sitio. Si lo vuelves a activar (o vuelves a dar tu consentimiento en <em>Privacy options</em>) sin haber cerrado el juego, GameAnalytics recibe la duración total de esa sesión de juego y sus cifras de rendimiento (fotogramas por segundo, memoria), incluido el tiempo en que estuvo desactivado; los eventos de juego de ese tiempo no se envían nunca.</li>
+<li>Puedes cambiar tu elección publicitaria en cualquier momento desde <em>Shop → Settings → Privacy options</em> (el botón aparece allí donde la ley exige el formulario de Google).</li>
+</ul>
+
+<h2>4. Base jurídica (EEE / Reino Unido / Suiza)</h2>
+<ul>
+<li><strong>Consentimiento</strong> (art. 6.1.a RGPD) para la publicidad personalizada, para almacenar identificadores en tu dispositivo o acceder a ellos con ese fin, y para las analíticas de GameAnalytics. Puedes retirarlo cuando quieras; retirarlo no afecta a lo tratado antes.</li>
+<li><strong>Interés legítimo</strong> (art. 6.1.f) para los anuncios no personalizados o limitados que financian el juego gratuito, la prevención del fraude y la seguridad.</li>
+<li><strong>Ejecución del contrato</strong> (art. 6.1.b) para las compras dentro de la aplicación y para enviar tus puntuaciones a las clasificaciones de Google Play Juegos cuando has iniciado sesión en ese servicio.</li>
+</ul>
+
+<h2>5. Tus opciones</h2>
+<ul>
+<li>Cambiar o retirar el consentimiento publicitario: <em>Shop → Settings → Privacy options</em> en el juego.</li>
+<li>Dejar de enviar analíticas: <em>Shop → Settings → Share play data</em> en <em>Off</em>.</li>
+<li>Restablecer o eliminar el identificador de publicidad: ajustes de Android → Privacidad (o Google) → Anuncios.</li>
+<li>Clasificaciones: no inicies sesión en Google Play Juegos (o cierra la sesión) y el juego no enviará tus puntuaciones. La visibilidad de tu perfil, tu nombre de jugador y la eliminación de tu perfil de Google Play Juegos se gestionan en la app Google Play Juegos o en los ajustes de Google Play Juegos de tu cuenta de Google.</li>
+<li>Eliminar todos los datos locales: desinstala el juego o borra sus datos desde los ajustes de Android.</li>
+<li>Comprar <em>Remove ads</em> o <em>The Emperor's bundle</em> elimina los anuncios entre etapas y al volver al juego (intersticiales y de apertura); los vídeos con recompensa siguen disponibles solo si tú eliges verlos.</li>
+</ul>
+
+<h2>6. Seguridad</h2>
+<p>Toda la comunicación del juego con AdMob, GameAnalytics y Google Play va cifrada en tránsito (HTTPS/TLS). No tenemos servidores ni bases de datos propios con datos de jugadores: tu partida se guarda en el almacenamiento privado de la aplicación, que Android aísla del resto de apps. El acceso a los paneles de AdMob y GameAnalytics está limitado a Duka Games.</p>
+
+<h2>7. Conservación</h2>
+<ul>
+<li>GameAnalytics conserva los eventos individuales hasta 12 meses y los datos agregados hasta 1 año; la dirección IP solo la guarda truncada, por seguridad, hasta 30 días (según su aviso de privacidad).</li>
+<li>Google conserva los datos publicitarios y de compra, tu perfil de Google Play Juegos y tus puntuaciones en las clasificaciones según su propia política (puedes eliminar tu perfil de Google Play Juegos, y con él tus puntuaciones, desde sus ajustes).</li>
+<li>Los datos locales permanecen en tu dispositivo hasta que borres el juego o sus datos.</li>
+<li>Los correos que nos envíes se conservan solo el tiempo necesario para atenderte.</li>
+</ul>
+
+<h2>8. Menores</h2>
+<p>Brutus está pensado para mayores de 16 años. No está dirigido a menores de 16 y no tratamos a sabiendas datos de menores de esa edad. Si crees que un menor de 16 años ha usado el juego y quieres que eliminemos sus datos, escríbenos.</p>
+
+<h2>9. Transferencias internacionales</h2>
+<p>Google LLC trata datos en Estados Unidos al amparo del Marco de Privacidad de Datos UE-EE. UU. o de cláusulas contractuales tipo. GameAnalytics ApS está establecida en la UE y utiliza proveedores de alojamiento en Estados Unidos (Amazon Web Services, Google Cloud) con esas mismas garantías. Consulta sus políticas para más detalle.</p>
+
+<h2>10. Tus derechos</h2>
+<p>Puedes ejercer los derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición, y retirar tu consentimiento, escribiendo a <strong>dukagamesdev@gmail.com</strong>. Respondemos en el plazo de un mes. Como los datos van ligados a identificadores aleatorios y no a tu identidad, puede que necesitemos tu ayuda para localizarlos; si no podemos identificarlos, te lo explicaremos (en GameAnalytics se borran solos en un máximo de 12 meses). También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es) o la autoridad de tu país.</p>
+
+<h2>11. Políticas de los terceros</h2>
+<ul>
+<li>Google (AdMob, Play Billing, Google Play Juegos): <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> · Cómo usa Google los datos en apps que utilizan sus servicios: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> · Proveedores de tecnología publicitaria: <a href="https://support.google.com/admob/answer/9012903">support.google.com/admob/answer/9012903</a></li>
+<li>GameAnalytics: <a href="https://www.gameanalytics.com/trust/privacy-notice">gameanalytics.com/trust/privacy-notice</a></li>
+</ul>
+
+<h2>12. Cambios</h2>
+<p>Si cambiamos esta política, actualizaremos la fecha de esta página. Los cambios relevantes se avisarán en la ficha del juego en Google Play. Las condiciones de uso del juego están en <a href="../terms/">Condiciones del servicio</a>.</p>
+</section>
+
+<!-- ======================================================================= -->
+<section id="en" lang="en">
+<h1>Privacy Policy · Brutus</h1>
+<p class="muted">Duka Games · Last updated: 14 December 2026</p>
+
+<p>Brutus: Idle Arena is a free Android game for players aged 16 and over, funded by ads, with optional in-app purchases. This policy explains what data is processed when you play, who processes it, and the choices you have. The game needs no account, never asks for your name or email, and sends your progress to no server of ours: your save lives only on your device.</p>
+
+<h2>1. Controller</h2>
+<p>Duka Games (independent developer). Privacy contact: <strong>dukagamesdev@gmail.com</strong>.</p>
+
+<h2>2. Data processed and why</h2>
+<p>We collect no personal data ourselves. The third-party services built into the game process the following:</p>
+<div class="table-wrap"><table>
+<tr><th>Service</th><th>Data</th><th>Purpose</th></tr>
+<tr><td>Google AdMob (Google LLC), through the Google Mobile Ads SDK (Next-Gen) and Google's User Messaging Platform (UMP)</td><td>IP address and the approximate location derived from it; device identifiers, including the Android advertising ID and the app set ID; interactions with the app and with ads (app launches, taps, video views); diagnostic information (launch time, hangs, energy use); device model and OS version; your consent choices</td><td>Asking for your consent where the law requires it, serving ads and measuring them, ad analytics, and preventing fraud and abuse. With your consent in the EEA, UK and Switzerland, personalised ads. This data is shared with Google, which also processes it under its own policy.</td></tr>
+<tr><td>GameAnalytics (GameAnalytics ApS, Denmark)</td><td>A random identifier the SDK creates on your device; the Android app set ID, which Android shares only among one developer's apps on your device (<strong>never the advertising ID</strong>); device model, manufacturer and OS version; approximate country, estimated from the IP address; gameplay events (campaign stages and chapters started and completed, gems and bronze earned and spent and on what, ads requested, watched and rewarded, purchases with their product and price); performance (frames per second, memory) and error diagnostics (for example, an ad that could not be loaded); the ad-settings group assigned to the install</td><td>Understanding how the game is played, balancing difficulty and the economy, measuring revenue and fixing bugs. GameAnalytics processes this data on our behalf (as a processor). It is sent only with your consent in the EEA, UK and Switzerland, and never while the <em>Shop → Settings → Share play data</em> switch is <em>Off</em> (section 3).</td></tr>
+<tr><td>Google Play Billing (Google LLC)</td><td>Purchased product id and purchase token</td><td>Delivering what you bought and restoring it after a reinstall. Payment is handled by Google Play; we never see your payment details.</td></tr>
+<tr><td>Google Play Games Services / Google Play Games (Google LLC), only if you are signed in to Google Play Games</td><td>Your Google Play Games profile (your player ID, gamer name and avatar) and the two scores the game sends to its leaderboards: your champion's trophies and power. The Google Play Games SDK also collects data on its own to run and protect the service (for example, device identifiers and diagnostics), under Google's policy.</td><td>The game's worldwide leaderboards: other players see your Google Play Games name and avatar next to your scores, and you see your place. Google is responsible for your Google Play Games profile and the leaderboards and processes them under its own policy. If you are not signed in, the game sends nothing to Google Play Games and shows a practice ladder that exists only on your device. We do not receive this data on any server of our own.</td></tr>
+</table></div>
+<p>The game also stores your progress, purchases, settings, consent choices, a random player id and the name it generates for your champion on your device, and only there.</p>
+
+<h2>3. Consent and the analytics switch</h2>
+<ul>
+<li><strong>In the EEA, the UK and Switzerland</strong>, Google's consent form (User Messaging Platform) is shown the first time you open the game, before any ad is requested. AdMob shows personalised ads only if you accept them; otherwise Google may show non-personalised or limited ads. GameAnalytics sends nothing until you have accepted, in that form, storing and accessing information on your device; if you do not accept, the game sends it no data.</li>
+<li><strong>Outside those regions</strong>, analytics is on by default and you can turn it off at any time.</li>
+<li><strong>In every country</strong> you can set the <em>Shop → Settings → Share play data</em> switch to <em>Off</em>. That stops the game sending data to GameAnalytics straight away, and nothing is sent while it stays off, even if you have given consent. Data sent before you turned it off is not deleted by the switch (see section 10 for that). You can turn it back on in the same place. If you turn it back on (or give consent again in <em>Privacy options</em>) without having closed the game, GameAnalytics receives the total length of that play session and its performance figures (frames per second, memory), including the time it was off; gameplay events from that time are never sent.</li>
+<li>You can change your ad choice at any time in <em>Shop → Settings → Privacy options</em> (the button is there wherever the law requires Google's form).</li>
+</ul>
+
+<h2>4. Legal basis (EEA / UK / Switzerland)</h2>
+<ul>
+<li><strong>Consent</strong> (GDPR Art. 6(1)(a)) for personalised advertising, for storing or accessing identifiers on your device for that purpose, and for GameAnalytics analytics. You can withdraw it at any time; withdrawing does not affect processing that took place before.</li>
+<li><strong>Legitimate interest</strong> (Art. 6(1)(f)) for the non-personalised or limited ads that fund the free game, fraud prevention and security.</li>
+<li><strong>Performance of a contract</strong> (Art. 6(1)(b)) for in-app purchases, and for sending your scores to the Google Play Games leaderboards when you are signed in to that service.</li>
+</ul>
+
+<h2>5. Your choices</h2>
+<ul>
+<li>Change or withdraw ad consent: <em>Shop → Settings → Privacy options</em> in the game.</li>
+<li>Stop sending analytics: set <em>Shop → Settings → Share play data</em> to <em>Off</em>.</li>
+<li>Reset or delete your advertising ID: Android settings → Privacy (or Google) → Ads.</li>
+<li>Leaderboards: do not sign in to Google Play Games (or sign out) and the game will not send your scores. Your profile's visibility, your gamer name and deleting your Google Play Games profile are managed in the Google Play Games app or in your Google account's Play Games settings.</li>
+<li>Delete all local data: uninstall the game or clear its data in Android settings.</li>
+<li>Buying <em>Remove ads</em> or <em>The Emperor's bundle</em> removes the ads between stages and on your return to the game (interstitial and app-open ads); rewarded videos remain available only when you choose to watch them.</li>
+</ul>
+
+<h2>6. Security</h2>
+<p>All of the game's communication with AdMob, GameAnalytics and Google Play is encrypted in transit (HTTPS/TLS). We run no servers or databases of our own holding player data: your save lives in the app's private storage, which Android keeps apart from other apps. Access to the AdMob and GameAnalytics dashboards is limited to Duka Games.</p>
+
+<h2>7. Retention</h2>
+<ul>
+<li>GameAnalytics keeps individual events for up to 12 months and aggregated data for up to 1 year; it keeps IP addresses only in truncated form, for security, for up to 30 days (per its privacy notice).</li>
+<li>Google keeps advertising and purchase data, your Google Play Games profile and your leaderboard scores under its own policy (you can delete your Google Play Games profile, and your scores with it, in its settings).</li>
+<li>Local data stays on your device until you delete the game or its data.</li>
+<li>Emails you send us are kept only as long as needed to answer them.</li>
+</ul>
+
+<h2>8. Children</h2>
+<p>Brutus is meant for players aged 16 and over. It is not directed at anyone under 16 and we do not knowingly process data of children under that age. If you believe someone under 16 has used the game and want their data deleted, contact us.</p>
+
+<h2>9. International transfers</h2>
+<p>Google LLC processes data in the United States under the EU-U.S. Data Privacy Framework or standard contractual clauses. GameAnalytics ApS is established in the EU and uses hosting providers in the United States (Amazon Web Services, Google Cloud) under the same safeguards. See their policies for details.</p>
+
+<h2>10. Your rights</h2>
+<p>You may exercise your rights of access, rectification, erasure, restriction, portability and objection, and withdraw consent, by writing to <strong>dukagamesdev@gmail.com</strong>. We reply within one month. Because the data is tied to random identifiers rather than to your identity, we may need your help to find it; if we cannot identify it, we will explain why (GameAnalytics deletes it on its own within 12 months at most). You may also lodge a complaint with the Spanish Data Protection Agency (aepd.es) or the authority in your country.</p>
+
+<h2>11. Third-party policies</h2>
+<ul>
+<li>Google (AdMob, Play Billing, Google Play Games): <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> · How Google uses data from apps that use its services: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> · Ad technology providers: <a href="https://support.google.com/admob/answer/9012903">support.google.com/admob/answer/9012903</a></li>
+<li>GameAnalytics: <a href="https://www.gameanalytics.com/trust/privacy-notice">gameanalytics.com/trust/privacy-notice</a></li>
+</ul>
+
+<h2>12. Changes</h2>
+<p>If this policy changes, the date at the top of this page is updated. Material changes are announced on the game's Google Play listing. The game's terms of use are in the <a href="../terms/">Terms of Service</a>.</p>
+</section>
+
+</main>
+</body>
+</html>
