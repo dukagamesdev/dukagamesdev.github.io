@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condiciones del servicio · Brutus: Idle Arena</title>
+<!--
+  DRAFT, 2026-12-14 (LAUNCH.md L4). Adapted from cargo-sort's published terms
+  (../cargo-sort/store/terms/index.html) and fitted to this game: gems, bronze and the other
+  virtual items, the 12 Play products in PLAY_PRODUCTS.md, random items whose odds the game shows
+  before purchase (shop/catalog.gd odds_tables), rewarded videos and the ads between stages, the
+  Arena and the ladder, and the festivals (events/).
+
+  BEFORE PUBLISHING:
+  * The name (2026-12-19; was "House of Brutus" from 2026-12-16): "Brutus" in both sections, the
+    store titles "Brutus: Arena Idle" (es) and "Brutus: Idle Arena" (en, the <title>) at the first
+    mention (NAMES.md).
+  * The publisher line says "Duka Games (independent developer)", as the privacy page and
+    cargo-sort's published policy do (cargo-sort's terms are not online; its repo copy still has the
+    {{LEGAL_NAME_...}} token). A legal name other than "Duka Games" goes into both pages of both games.
+  * The age line (16 and over, section 2) must match the target audience chosen in Play Console
+    (LAUNCH.md P5) and the privacy page.
+  * Product names (Remove ads, The Emperor's bundle, Starter pack, Patron's seal, Steward, the
+    Saturnalia pass and jar) must match PLAY_PRODUCTS.md; the menu names (Settings, Restore
+    purchases, Licences) must match ui/settings_sheet.gd.
+  * THE LADDER (section 7) describes today's phone build: the practice board of computer
+    gladiators, nothing sent (net/ladder_client.gd, LADDER_ON_PHONES = false; LAUNCH.md D3). If a
+    build ships the online ladder, rewrite section 7 (other players see your champion's generated
+    name, school and stats; we may remove entries) together with the privacy page, before upload.
+  * Publish signed in as dukagamesdev: store/terms/index.html -> brutus/terms/index.html in
+    dukagamesdev/dukagamesdev.github.io (https://dukagamesdev.github.io/brutus/terms/), next to
+    ../privacy/, before the release build ships (deploy.cfg's terms_url already points there,
+    2026-12-19; Settings shows "Terms of use" from that value).
+-->
+<style>
+  :root { color-scheme: light dark; --ink: #1c2330; --muted: #5b6577; --bg: #ffffff; --line: #e3e7ee; --accent: #6b2e7e; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #e6e9ef; --muted: #9aa4b5; --bg: #140d1c; --line: #2e2540; --accent: #d9a6f0; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+  p, li { color: var(--ink); }
+  .muted { color: var(--muted); font-size: .95rem; }
+  nav { margin: 16px 0 28px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .95rem; }
+  nav a { color: var(--accent); text-decoration: none; margin-right: 18px; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  section + section { margin-top: 48px; padding-top: 24px; border-top: 2px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+
+<nav><a href="#es">Español</a><a href="#en">English</a><a href="../privacy/">Privacidad · Privacy</a></nav>
+
+<!-- ======================================================================= -->
+<section id="es">
+<h1>Condiciones del servicio · Brutus</h1>
+<p class="muted">Duka Games · Última actualización: 14 de diciembre de 2026</p>
+
+<p>Estas condiciones regulan el uso de Brutus: Arena Idle, un juego gratuito para Android. Al instalarlo o jugar aceptas estas condiciones; si no estás de acuerdo, no uses el juego. Están escritas para ser claras: si algo no lo está, escríbenos. El juego está en inglés, así que citamos sus menús con su nombre en inglés.</p>
+
+<h2>1. Quiénes somos</h2>
+<p>Brutus lo publica Duka Games (desarrollador independiente). Contacto: <strong>dukagamesdev@gmail.com</strong>.</p>
+
+<h2>2. Edad</h2>
+<p>El juego está pensado para mayores de 16 años.</p>
+
+<h2>3. Licencia de uso</h2>
+<p>Te damos una licencia personal, no exclusiva, intransferible y revocable para instalar Brutus y jugar en dispositivos que sean tuyos o que controles, con fines no comerciales. El juego, su código, su arte y sus sonidos pertenecen a Duka Games o a sus licenciantes. Los componentes de código abierto que incluye (el motor Godot, las fuentes Nunito y Cinzel y los complementos de anuncios, compras y analíticas) se rigen por sus propias licencias, que puedes leer en el juego en <em>Settings → Licences</em>. Nada de esto limita lo que la ley te permite hacer.</p>
+
+<h2>4. Monedas, gemas y objetos virtuales</h2>
+<ul>
+<li>Las monedas, gemas, bronce, estamina, el equipo, los amuletos y los demás objetos del juego no tienen valor monetario, no se pueden cambiar por dinero ni venderse o transferirse fuera del juego. Lo que obtienes, ganándolo o comprándolo, es una licencia para usarlo dentro del juego.</li>
+<li>Las compras se hacen a través de Google Play, que muestra el precio final en tu moneda antes de pagar y gestiona el cobro. Lo que compras se entrega al momento: las gemas y el bronce se gastan al usarlos.</li>
+<li><em>Remove ads</em>, <em>Patron's seal</em> y <em>Steward</em> son permanentes para tu cuenta de Google, igual que la parte sin anuncios de <em>The Emperor's bundle</em> y la compra del <em>Starter pack</em> (que solo se vende una vez). Puedes recuperarlas en otro teléfono o tras reinstalar con <em>Settings → Restore purchases</em> (abre <em>Settings</em> con el engranaje de la barra superior o desde la tienda). Las gemas, el bronce y los demás objetos que traen las compras no se restauran.</li>
+<li>Tu progreso, tus monedas y tus gemas se guardan solo en tu dispositivo: si desinstalas el juego, borras sus datos o cambias de teléfono, se pierden. Las compras permanentes se pueden restaurar; lo demás, no.</li>
+<li>Las compras no son reembolsables, salvo cuando la ley lo exija o lo prevea la <a href="https://support.google.com/googleplay/answer/2479637">política de reembolsos de Google Play</a>. Si eres consumidor en la UE, al comprar contenido digital que se entrega de inmediato aceptas su entrega inmediata, y por eso pierdes el derecho de desistimiento de 14 días; esto no afecta a tus derechos si lo comprado no se entrega o no funciona como se describe. Si Google Play reembolsa una compra permanente, el juego deja de aplicarla.</li>
+<li>Podemos corregir saldos u objetos obtenidos por un error del juego o de forma fraudulenta.</li>
+</ul>
+
+<h2>5. Objetos aleatorios y sus probabilidades</h2>
+<p>Algunos objetos dan un resultado al azar: por ejemplo, el cofre de la Sibila (un amuleto de rareza y dios aleatorios) o los cofres de la columna dorada de un pase de festival. Antes de que compres un objeto aleatorio, con gemas o con dinero, el juego muestra la probabilidad de cada resultado; si las probabilidades dependen de tu etapa de la campaña, muestra las de tu etapa. Lo que sale de un objeto aleatorio solo sirve dentro del juego: no tiene valor monetario, no se puede vender, cambiar ni canjear, y el juego no entrega nunca dinero ni premios con valor real. No es un juego de azar con premios.</p>
+
+<h2>6. Anuncios</h2>
+<p>El juego es gratuito porque muestra anuncios de Google AdMob. Los vídeos con recompensa solo los ves si tú lo eliges; la recompensa se entrega cuando el vídeo termina, y hay un número máximo de vídeos al día. Si no hay ningún vídeo disponible, no pierdes nada y puedes intentarlo más tarde; no garantizamos que siempre haya anuncios. Más adelante en la campaña, el juego puede mostrar anuncios entre etapas y al volver a él. Comprar <em>Remove ads</em> o <em>The Emperor's bundle</em> elimina esos anuncios; los vídeos con recompensa siguen disponibles si quieres verlos. El contenido de los anuncios es responsabilidad de sus anunciantes y de Google.</p>
+
+<h2>7. La Arena y la clasificación</h2>
+<p>En Android, las escuelas rivales de la Arena y los gladiadores de la clasificación los controla el juego, y la clasificación se calcula en tu dispositivo: no se envía nada a ningún servidor nuestro. El nombre de tu campeón y el de tu escuela los genera el juego. Los puestos, trofeos y temporadas de la clasificación son solo parte del juego, no dan ningún premio con valor real y pueden reiniciarse. Si en una actualización abrimos una clasificación en línea con otros jugadores, actualizaremos antes estas condiciones y la política de privacidad.</p>
+
+<h2>8. Festivales</h2>
+<p>Los festivales (como las Saturnales) duran unas fechas fijas que el juego ya conoce. Lo que ganes o compres para un festival (su pase, su tarro y su moneda) es de ese festival: cuando acaba, el juego te entrega las recompensas que ya hayas ganado, y su moneda y su mercado desaparecen. El pase y el tarro de un festival no se restauran si reinstalas el juego durante el festival. Podemos cambiar, aplazar o cancelar un festival; si lo cancelamos después de que hayas comprado su pase o su tarro, escríbenos.</p>
+
+<h2>9. Uso aceptable</h2>
+<p>No hagas trampas ni modifiques el juego, no uses herramientas automáticas, no aproveches errores para conseguir objetos, no cambies la fecha de tu dispositivo para adelantar recompensas, no pulses anuncios de forma fraudulenta o repetida sin interés real, y no intentes descompilar el juego más allá de lo que la ley permita. Si lo haces, podemos dejar de prestarte el servicio o anular lo obtenido así.</p>
+
+<h2>10. Cambios en el juego</h2>
+<p>Podemos actualizar el juego, cambiar su equilibrio, sus precios o su contenido, o dejar de ofrecerlo. Si retiramos el juego, intentaremos avisar con antelación razonable en su ficha de Google Play.</p>
+
+<h2>11. Garantía</h2>
+<p>El juego se ofrece tal cual, en la medida en que la ley lo permita. Intentamos que funcione bien, pero no garantizamos que esté siempre disponible ni libre de errores. Esto no limita las garantías legales que tengas como consumidor.</p>
+
+<h2>12. Responsabilidad</h2>
+<p>En la medida en que la ley lo permita, nuestra responsabilidad total frente a ti se limita a lo que hayas pagado en el juego durante los 12 meses anteriores al hecho. Nada de esto limita la responsabilidad que la ley no permite limitar, como la derivada de dolo o negligencia grave, ni tus derechos como consumidor.</p>
+
+<h2>13. Privacidad</h2>
+<p>Cómo se tratan los datos se explica en la <a href="../privacy/">Política de privacidad</a>.</p>
+
+<h2>14. Cambios en estas condiciones</h2>
+<p>Si cambiamos estas condiciones, actualizaremos la fecha de esta página y avisaremos de los cambios importantes en la ficha del juego. Si sigues jugando después, aceptas las nuevas condiciones; si no estás de acuerdo, puedes dejar de usar el juego y desinstalarlo.</p>
+
+<h2>15. Ley aplicable</h2>
+<p>Estas condiciones se rigen por la ley española. Si eres consumidor y resides en la UE, conservas la protección de las normas imperativas de tu país y puedes acudir a los tribunales de tu domicilio.</p>
+
+<h2>16. Contacto</h2>
+<p>Dudas, problemas con una compra o reclamaciones: <strong>dukagamesdev@gmail.com</strong>.</p>
+</section>
+
+<!-- ======================================================================= -->
+<section id="en" lang="en">
+<h1>Terms of Service · Brutus</h1>
+<p class="muted">Duka Games · Last updated: 14 December 2026</p>
+
+<p>These terms govern your use of Brutus: Idle Arena, a free Android game. By installing or playing it you accept these terms; if you do not agree, do not use the game. They are meant to be plain: if something is unclear, write to us.</p>
+
+<h2>1. Who we are</h2>
+<p>Brutus is published by Duka Games (independent developer). Contact: <strong>dukagamesdev@gmail.com</strong>.</p>
+
+<h2>2. Age</h2>
+<p>The game is meant for players aged 16 and over.</p>
+
+<h2>3. Licence</h2>
+<p>We give you a personal, non-exclusive, non-transferable, revocable licence to install Brutus and play it on devices you own or control, for non-commercial purposes. The game, its code, art and sound belong to Duka Games or its licensors. The open-source components it includes (the Godot engine, the Nunito and Cinzel fonts, and the ad, purchase and analytics plugins) are covered by their own licences, which you can read in the game under <em>Settings → Licences</em>. Nothing here limits what the law allows you to do.</p>
+
+<h2>4. Coins, gems and virtual items</h2>
+<ul>
+<li>Coins, gems, bronze, stamina, gear, amulets and other in-game items have no cash value and cannot be exchanged for money, sold or transferred outside the game. What you get, earned or bought, is a licence to use it in the game.</li>
+<li>Purchases are made through Google Play, which shows the final price in your currency before you pay and handles the payment. What you buy is delivered at once; gems and bronze are used up as you spend them.</li>
+<li><em>Remove ads</em>, <em>Patron's seal</em> and <em>Steward</em> are permanent for your Google account, as are the ad removal in <em>The Emperor's bundle</em> and the purchase of the <em>Starter pack</em> (sold once only). You can recover them on another phone or after a reinstall with <em>Settings → Restore purchases</em> (open <em>Settings</em> with the gear on the top bar, or from the shop). The gems, bronze and other items a purchase includes are not restored.</li>
+<li>Your progress, coins and gems are stored only on your device: if you uninstall the game, clear its data or change phones, they are lost. Permanent purchases can be restored; nothing else can.</li>
+<li>Purchases are non-refundable, except where the law requires it or <a href="https://support.google.com/googleplay/answer/2479637">Google Play's refund policy</a> provides for it. If you are a consumer in the EU, when you buy digital content that is delivered immediately you agree to that immediate delivery, and so you lose the 14-day right of withdrawal; this does not affect your rights if what you bought is not delivered or does not work as described. If Google Play refunds a permanent purchase, the game stops applying it.</li>
+<li>We may correct balances or items obtained through a bug or by fraud.</li>
+</ul>
+
+<h2>5. Random items and their odds</h2>
+<p>Some items give a random result: for example the Sibyl's chest (an amulet of a random rarity and god) or the chests in a festival pass's gold column. Before you buy an item with a random result, with gems or with money, the game shows the chance of each result; where the odds depend on your campaign stage, it shows the odds at your stage. What a random item gives can only be used in the game: it has no cash value, cannot be sold, traded or cashed out, and the game never pays out money or prizes of real-world value. It is not gambling.</p>
+
+<h2>6. Ads</h2>
+<p>The game is free because it shows Google AdMob ads. You watch a rewarded video only if you choose to; its reward is given when the video finishes, and there is a daily limit on videos. If no video is available, you lose nothing and can try again later; we do not guarantee that ads are always available. Later in the campaign the game may show ads between stages and when you return to it. Buying <em>Remove ads</em> or <em>The Emperor's bundle</em> removes those ads; rewarded videos stay available if you want them. Ad content is the responsibility of the advertisers and Google.</p>
+
+<h2>7. The Arena and the ladder</h2>
+<p>On Android, the Arena's rival schools and the ladder's gladiators are controlled by the game, and the ladder is worked out on your device: nothing is sent to any server of ours. Your champion's name and your school's name are made by the game. Ladder ranks, trophies and seasons are part of the game only, carry no prize of real-world value and may be reset. If an update opens an online ladder with other players, we will update these terms and the privacy policy first.</p>
+
+<h2>8. Festivals</h2>
+<p>Festivals (such as the Saturnalia) run on fixed dates the game already knows. What you earn or buy for a festival (its pass, its jar and its currency) belongs to that festival: when it ends, the game pays you the rewards you have already earned, and its currency and market are removed. A festival's pass and jar are not restored if you reinstall the game during the festival. We may change, postpone or cancel a festival; if we cancel one after you bought its pass or jar, write to us.</p>
+
+<h2>9. Acceptable use</h2>
+<p>Do not cheat or modify the game, use automated tools, exploit bugs to get items, change your device's date to get rewards early, click ads fraudulently or repeatedly without real interest, or try to decompile the game beyond what the law allows. If you do, we may stop providing the service to you or remove what was obtained that way.</p>
+
+<h2>10. Changes to the game</h2>
+<p>We may update the game, change its balance, prices or content, or stop offering it. If we withdraw the game, we will try to give reasonable notice on its Google Play listing.</p>
+
+<h2>11. Warranty</h2>
+<p>The game is provided as is, to the extent the law allows. We try to make it work well, but we do not guarantee it will always be available or free of bugs. This does not limit the legal guarantees you have as a consumer.</p>
+
+<h2>12. Liability</h2>
+<p>To the extent the law allows, our total liability to you is limited to what you paid in the game in the 12 months before the event. Nothing here limits liability that cannot be limited by law, such as for intent or gross negligence, or your rights as a consumer.</p>
+
+<h2>13. Privacy</h2>
+<p>How data is processed is explained in the <a href="../privacy/">Privacy Policy</a>.</p>
+
+<h2>14. Changes to these terms</h2>
+<p>If we change these terms, we will update the date on this page and announce important changes on the game's listing. If you keep playing afterwards, you accept the new terms; if you do not agree, you can stop using the game and uninstall it.</p>
+
+<h2>15. Governing law</h2>
+<p>These terms are governed by Spanish law. If you are a consumer living in the EU, you keep the protection of the mandatory laws of your country and may bring a claim in the courts where you live.</p>
+
+<h2>16. Contact</h2>
+<p>Questions, problems with a purchase or complaints: <strong>dukagamesdev@gmail.com</strong>.</p>
+</section>
+
+</main>
+</body>
+</html>
