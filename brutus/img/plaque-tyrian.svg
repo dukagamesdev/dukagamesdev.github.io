@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="96" viewBox="0 0 360 96">
+<path d="M56 10L304 10 316 22 316 80 304 92 56 92 44 80 44 22Z" fill="#2E2238" fill-opacity="0.2"/>
+<path d="M46 33L4 18.2 4 83.8 46 69Z" fill="#2E2238" fill-opacity="0.2"/>
+<path d="M314 33L356 18.2 356 83.8 314 69Z" fill="#2E2238" fill-opacity="0.2"/>
+<path d="M46 27L4 12.2 4 77.8 46 63Z" fill="#E7B04A" stroke="#2E2238" stroke-width="3" stroke-linejoin="round"/>
+<path d="M314 27L356 12.2 356 77.8 314 63Z" fill="#E7B04A" stroke="#2E2238" stroke-width="3" stroke-linejoin="round"/>
+<path d="M56 4L304 4 316 16 316 74 304 86 56 86 44 74 44 16Z" fill="#E7B04A" stroke="#2E2238" stroke-width="3" stroke-linejoin="round"/>
+<path d="M56 86L44 74 44 68 316 68 316 74 304 86Z" fill="#B9832C"/>
+<path d="M46 63L4 77.8 4 47 46 47Z" fill="#B9832C"/>
+<path d="M46 27L4 12.2 4 77.8 46 63Z" fill="none" stroke="#2E2238" stroke-width="3" stroke-linejoin="round"/>
+<path d="M314 63L314 47 356 47 356 77.8Z" fill="#B9832C"/>
+<path d="M314 27L356 12.2 356 77.8 314 63Z" fill="none" stroke="#2E2238" stroke-width="3" stroke-linejoin="round"/>
+<path d="M56 4L304 4 316 16 316 74 304 86 56 86 44 74 44 16Z" fill="none" stroke="#2E2238" stroke-width="3" stroke-linejoin="round"/>
+<path d="M58.2 9.5L301.8 9.5 310.5 18.2 310.5 71.8 301.8 80.5 58.2 80.5 49.5 71.8 49.5 18.2Z" fill="#3B1E4F" stroke="#6F543E" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M58 6.6L302 6.6" fill="none" stroke="#FFE08A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.2 45L26.8 47 25.7 48.7 24 49.8 22 50.2 20 49.8 18.3 48.7 17.2 47 16.8 45 17.2 43 18.3 41.3 20 40.2 22 39.8 24 40.2 25.7 41.3 26.8 43Z" fill="#FFE08A" stroke="#2E2238" stroke-width="2" stroke-linejoin="round"/>
+<path d="M22.2 43.4L21.9 44.3 21.1 44.9 20.1 44.9 19.3 44.3 19 43.4 19.3 42.5 20.1 41.9 21.1 41.9 21.9 42.5Z" fill="#FFFFFF" fill-opacity="0.8"/>
+<path d="M343.2 45L342.8 47 341.7 48.7 340 49.8 338 50.2 336 49.8 334.3 48.7 333.2 47 332.8 45 333.2 43 334.3 41.3 336 40.2 338 39.8 340 40.2 341.7 41.3 342.8 43Z" fill="#FFE08A" stroke="#2E2238" stroke-width="2" stroke-linejoin="round"/>
+<path d="M338.2 43.4L337.9 44.3 337.1 44.9 336.1 44.9 335.3 44.3 335 43.4 335.3 42.5 336.1 41.9 337.1 41.9 337.9 42.5Z" fill="#FFFFFF" fill-opacity="0.8"/>
+</svg>

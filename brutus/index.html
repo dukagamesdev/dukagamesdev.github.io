@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing on this page may come from another site: no tracker, no cookie, no banner. This line enforces it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Brutus: Idle Arena</title>
+<meta name="description" content="Run a Roman gladiator school, feed the crowd and train a champion for the arena. An idle game for Android, coming soon to Google Play.">
+<link rel="canonical" href="https://dukagamesdev.github.io/brutus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Duka Games">
+<meta property="og:title" content="Brutus: Idle Arena">
+<meta property="og:description" content="Run a Roman gladiator school, feed the crowd and train a champion for the arena. Coming soon to Google Play.">
+<meta property="og:url" content="https://dukagamesdev.github.io/brutus/">
+<meta property="og:image" content="https://dukagamesdev.github.io/brutus/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two gladiators fight in a full Roman arena under the name Brutus.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2A1338">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icon-48.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preload" as="image" href="img/arena.webp">
+<!--
+	Brutus, the public page: https://dukagamesdev.github.io/brutus/ (this folder's files go to brutus/, beside
+	brutus/privacy/ and brutus/terms/, which the links below expect).
+	* Both languages are in the page: .en and .es spans, one hidden by the html element's lang. The browser picks,
+	  #en or #es in the address wins, the switch changes it. Nothing is stored.
+	* The arena is the fight's own scene: the layers and places of champion/battle_view.gd and arena_ai/crowd.json, in
+	  the game's units (--u is one unit in px). The frames are the game's interface skin (assets/sprites/ui).
+	* Say only what the game does today (store/listing). No Play badge until there is a Play page.
+-->
+<style>
+@font-face { font-family: Cinzel; src: url(fonts/cinzel.woff2) format("woff2"); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: Nunito; src: url(fonts/nunito.woff2) format("woff2"); font-weight: 500 900; font-display: swap; }
+:root {
+	--ink: #2E2238; --ink-dim: #594863; --tyrian: #3B1E4F; --tyrian-deep: #2A1338; --tyrian-light: #5A3270;
+	--gold: #E7B04A; --gold-light: #FFE08A; --bronze: #B87333; --bronze-deep: #7A4519; --marble: #F8F4EE;
+	--sand: #F1DFBC; --cinnabar: #A93420;
+	--rome: Cinzel, "Trajan Pro", Georgia, serif;
+	--u: max(.5px, 100vw / 2560);
+	--gut: clamp(18px, 5vw, 64px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html:not([lang=es]) .es, html[lang=es] .en { display: none; }
+body { margin: 0; background: var(--tyrian-deep); color: var(--ink); font: 500 1.0625rem/1.55 Nunito, "Segoe UI", Roboto, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h2 { font: 900 clamp(1.75rem, 1.2rem + 2.4vw, 3rem)/1.12 var(--rome); }
+h2, h3, .gate p { text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 3px; border-radius: 4px; }
+.light :focus-visible { outline-color: var(--tyrian); }
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: var(--gut); }
+.meander { height: 16px; background: url(img/meander-band.svg) 50% 0 / 64px 16px; }
+.plaque { display: inline-block; font: 900 1.05rem/1.1 var(--rome); color: #fff; border: solid transparent; border-width: 14px 32px 18px;
+	border-image: url(img/plaque-tyrian.svg) 36 76 44 76 fill / 15px 32px 18px 32px; }
+
+/* the top bar, as in the game: Tyrian, a meander, a two-way switch */
+.bar { position: relative; z-index: 3; background: var(--tyrian); color: #fff; }
+.bar .wrap { max-width: none; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+.house { font: 700 1rem/1 var(--rome); color: var(--gold-light); }
+.switch { display: flex; padding: 3px; border-radius: 12px; background: #1A0B24; }
+.switch a { min-width: 44px; padding: 0 12px; line-height: 38px; text-align: center; border-radius: 9px; font-weight: 800; font-size: .95rem; text-decoration: none; color: #E2C68A; }
+.switch a[aria-current] { background: var(--marble); color: var(--ink); }
+
+/* the arena */
+.hero { position: relative; height: calc(100vh - 72px); height: calc(100svh - 72px); min-height: 700px; max-height: 860px; overflow: hidden; background: #85CBFE; }
+.stage { position: absolute; left: 50%; top: 100%; }
+.stage > * { position: absolute; left: calc((var(--x) - 540) * var(--u)); top: calc((var(--y) - 1290) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); max-width: none; background-size: 100% 100%; }
+.sky { background-image: url(img/sky.webp); } .side { background-image: url(img/arena-side.webp); } .bowl { background-image: url(img/arena.webp); }
+.stage .sand { background: url(img/arena.webp) 0 100% / calc(1080 * var(--u)) auto; }
+.flip { scale: -1 1; }
+.hop { animation: hop 7s var(--d) infinite; }
+@keyframes hop { 0%, 78%, 86%, 94%, 100% { translate: 0; } 82% { translate: 0 calc(-20 * var(--u)); } 90% { translate: 0 calc(-12 * var(--u)); } }
+.duel { --k: min(.365px, 100vw / 1050); position: absolute; left: 50%; bottom: calc(205 * var(--u)); width: 0; height: 0; }
+.duel > * { position: absolute; max-width: none; }
+.duel .shade { width: calc(var(--w) * var(--k)); height: calc(70 * var(--k)); left: calc(var(--x) * var(--k)); top: calc(-28 * var(--k)); border-radius: 50%; background: #2E2238; opacity: .2; }
+.foe { left: calc((456 - 713) * var(--k)); top: calc(-627 * var(--k)); width: calc(768 * var(--k)); animation: lunge-l .5s .15s cubic-bezier(.2, .9, .3, 1) backwards; }
+.brutus { left: calc((-374 - 138) * var(--k)); top: calc(-934 * var(--k)); width: calc(378 * var(--k)); animation: lunge-r .5s .15s cubic-bezier(.2, .9, .3, 1) backwards; }
+.spark { left: calc(-272 * var(--k)); top: calc(-480 * var(--k)); width: calc(240 * var(--k)); animation: pop .35s .5s cubic-bezier(.2, 1.6, .4, 1) backwards; }
+@keyframes lunge-l { from { translate: 60px 0; } } @keyframes lunge-r { from { translate: -60px 0; } } @keyframes pop { from { scale: 0; } }
+
+/* the banner that carries the name */
+.vex { position: absolute; z-index: 2; top: 0; left: 50%; width: min(350px, 100vw - 32px); margin-left: calc(min(350px, 100vw - 32px) / -2); padding-top: 22px; text-align: center; color: #fff; }
+.vex::before { content: ""; position: absolute; left: -9px; right: -9px; top: 12px; height: 13px; z-index: 1; border: 3px solid var(--ink); border-radius: 9px; background: linear-gradient(var(--gold-light), var(--gold) 45%, var(--bronze)); }
+.vex::after { content: ""; position: absolute; left: 12%; right: 12%; top: 0; height: 13px; border: solid var(--ink); border-width: 0 5px; }
+.cloth, .cloth::before, .cloth::after { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 42px), 0 100%); }
+.cloth { position: relative; padding: 22px 22px 66px; background: var(--ink); }
+.cloth::before { content: ""; position: absolute; inset: 0 3px 5px; background: var(--gold); }
+.cloth::after { content: ""; position: absolute; inset: 0 9px 13px; background: linear-gradient(var(--tyrian-light), var(--tyrian) 60%); }
+.cloth > * { position: relative; z-index: 1; }
+.cloth .emblem { display: none; }
+.cloth h1 img { width: 100%; }
+.cloth p { margin: 10px auto 0; max-width: 17.5em; font-weight: 700; font-size: 1.125rem; line-height: 1.4; text-wrap: balance; }
+.soon { color: var(--ink); border: solid transparent; border-image: url(img/plaque-gold.svg) 36 76 44 76 fill / 15px 32px 18px 32px; }
+.cloth .soon { display: inline-block; max-width: none; margin: 14px -14px 0; padding-inline: 8px; font: 900 .95rem/1.15 var(--rome); white-space: nowrap; border-width: 12px 20px 16px; border-image-width: 15px 22px 18px 22px; }
+
+/* the school */
+.school { background: var(--sand); border-top: 14px solid #E8DDC8; box-shadow: inset 0 6px #A8936F; padding-block: 64px 0; }
+.two { display: grid; gap: 36px; }
+.copy > p { margin-top: 1em; max-width: 62ch; }
+.shot { border: solid transparent; border-width: 9px 9px 14px; border-image: url(img/panel-marble.svg) 40 40 56 40 fill / 26px 26px 36px 26px; }
+.tall { width: min(100%, 340px); margin-inline: auto; }
+.grow { margin-top: 56px; }
+.grow h3 { font: 900 1.35rem/1.2 var(--rome); }
+.grow h3 + p { margin-top: .35em; }
+.grow ul { display: grid; grid-template-columns: 1fr 1fr; align-items: end; margin-top: 10px; }
+.grow li { padding: 18px 8px 16px; text-align: center; line-height: 1.3; background: linear-gradient(transparent calc(100% - 92px), #A8936F 0, #A8936F calc(100% - 88px), #D6C29C 0); }
+.grow li img { width: min(100%, 230px); margin: 0 auto 12px; }
+.grow b { display: block; font: 900 1.05rem/1.2 var(--rome); }
+
+/* five men on the sand: their heads stand over the arena wall */
+.men { background: var(--marble); padding-top: 64px; }
+.scene { position: relative; --u: max(.8px, 100vw / 2560); --wall: calc(158 * var(--u)); --h: 300px; --up: calc(var(--h) - var(--wall) - 44px); display: flow-root; margin-top: calc(var(--up) + 22px); }
+.scene .floor { position: absolute; inset: 0; overflow: hidden; background: #DDB47C; }
+.scene .floor::after { content: ""; position: absolute; inset: calc(var(--wall) + 56px) 0 0; background: linear-gradient(transparent, #E6BF86 46px); }
+.scene .stage { top: 0; }
+.scene .stage > * { top: calc((var(--y) - 664) * var(--u)); }
+.line { position: relative; display: flex; gap: 10px; margin-top: calc(-1 * var(--up)); padding: 0 var(--gut) 40px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+.line::-webkit-scrollbar { display: none; }
+.line li { flex: 0 0 min(66vw, 250px); scroll-snap-align: center; text-align: center; line-height: 1.4; }
+.line img { height: var(--h); width: auto; margin: 0 auto 8px; }
+.line p { padding-inline: 8px; font-weight: 700; }
+.line .plaque { margin-bottom: 8px; }
+.line .arms { color: #56290A; font-weight: 800; }
+
+/* the fight */
+.fight { color: #fff; background: var(--tyrian-deep); padding-block: 72px; }
+.fight h2, .gate h2 { color: var(--gold-light); }
+.kit { display: grid; gap: 22px; margin-top: 32px; }
+.kit li { display: grid; grid-template-columns: 64px 1fr; column-gap: 18px; align-items: start; }
+.kit img { width: 60px; height: 60px; object-fit: contain; grid-row: span 2; }
+.kit h3 { font: 900 1.2rem/1.2 var(--rome); color: var(--gold); }
+.shots { display: grid; gap: 20px; }
+
+/* the road: an arcade, two storeys on a desk, four on a phone */
+.road { background: #E3CFAF url(img/bg-travertine.svg) 50% 0 / 288px; padding-block: 72px; }
+.slab { background: var(--marble); border: 3px solid var(--ink); box-shadow: inset 0 0 0 5px var(--bronze), inset 0 0 0 7px var(--ink); border-radius: 18px; padding: 30px clamp(22px, 4vw, 44px) 32px; }
+.arcade { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 14px; margin-top: 34px; }
+.arcade li { display: flex; flex-direction: column; text-align: center; line-height: 1.3; font-weight: 700; }
+.arch { position: relative; margin: 0 4px; }
+.arch img { width: 100%; aspect-ratio: 1.12; object-fit: cover; border-radius: 999px 999px 0 0; border: 5px solid var(--bronze); border-bottom: 0; outline: 3px solid var(--ink); }
+.arch::before { content: ""; position: absolute; z-index: 1; left: 50%; top: -9px; width: 26px; height: 22px; margin-left: -13px; background: linear-gradient(90deg, var(--gold-light) 40%, var(--gold) 0); clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%); filter: drop-shadow(0 0 0 var(--ink)); }
+.arcade h3 { margin: 0 -5px; padding: 9px 2px 8px; font: 900 1.02rem/1.1 var(--rome); color: #fff; background: var(--tyrian); border: 3px solid var(--ink); border-top-color: var(--gold); }
+.arcade h3 b { color: var(--gold-light); font-weight: 900; margin-right: .2em; }
+.arcade p { flex: 1; margin: 0 -5px; padding: 7px 6px 9px; font-size: 1rem; background: var(--marble); border: 3px solid var(--ink); border-top: 0; box-shadow: 0 5px 0 rgb(46 34 56 / .18); text-wrap: balance; }
+.shut img { filter: saturate(.7) brightness(.85); }
+.wide { width: 100%; }
+.after { margin-top: 44px; gap: 8px; align-items: center; }
+.facts { display: grid; gap: 16px 40px; margin-top: 22px; }
+.facts dt { font: 900 1.05rem/1.3 var(--rome); color: var(--cinnabar); }
+.before { margin-top: 56px; }
+
+/* the gate */
+.gate { color: #fff; text-align: center; background: linear-gradient(#24102F, #2E1541 40%, #1B0B26); padding: 64px 0 0; }
+.gate .door { width: min(100%, 620px); margin: 26px auto 0; -webkit-mask: radial-gradient(closest-side, #000 78%, transparent); mask: linear-gradient(#0000, #000 12%, #000 88%, #0000), linear-gradient(90deg, #0000, #000 14%, #000 86%, #0000); mask-composite: intersect; }
+.gate p { margin-top: .8em; }
+.gate .mail { font-weight: 800; font-size: 1.15rem; }
+.gate a { color: var(--gold-light); }
+footer { margin-top: 30px; padding: 24px 0 34px; background: #1A0B24; font-size: 1rem; color: #D9CBE0; }
+footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; }
+footer li a { display: inline-block; padding: 10px 2px; font-weight: 800; }
+footer p { font-size: .875rem; }
+
+@media (min-width: 560px) {
+	.shots { grid-template-columns: 1.1fr 1fr; align-items: end; }
+	.grow ul { grid-template-columns: repeat(4, 1fr); padding-inline: max(var(--gut), (100vw - 1160px) / 2 + var(--gut)); background: linear-gradient(transparent calc(100% - 92px), #A8936F 0, #A8936F calc(100% - 88px), #D6C29C 0); }
+	.grow li { background: none; }
+	.facts { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 559px) { .fight .shot + .shot + .shot { aspect-ratio: 540 / 735; object-fit: cover; object-position: 50% 0; } }
+@media (max-width: 540px) { .far { display: none; } .sky.far { display: block; } } /* 1080 units at .5 px: the middle arena alone fills it */
+@media (max-width: 359px) { .cloth .soon { white-space: normal; text-wrap: balance; } }
+@media (min-width: 1000px) {
+	.hero { height: calc(1400 * var(--u)); min-height: 640px; max-height: none; }
+	.duel { --k: calc(1.02 * var(--u)); left: 71%; }
+	.vex { left: 7vw; width: clamp(390px, 33vw, 560px); margin: 0; }
+	.cloth { padding: 26px 36px 84px; }
+	.cloth .emblem { display: block; width: 44%; margin: 0 auto 6px; }
+	.cloth p { font-size: 1.25rem; }
+	.cloth .soon { font-size: clamp(.95rem, 1.35vw, 1.1rem); margin: 22px -24px 0; border-width: 14px 32px 18px; border-image-width: 17px 34px 21px 34px; }
+	.two { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+	.after { gap: 48px; }
+	.school .two { grid-template-columns: 1.35fr 1fr; }
+	.school { padding-top: 88px; }
+	.line { justify-content: center; max-width: 1240px; margin-inline: auto; overflow: visible; }
+	.line li { flex: 1 1 0; }
+	.scene { --h: clamp(260px, 25vw, 330px); }
+	.fight .two { grid-template-columns: 1fr 1.2fr; gap: 56px; }
+	.intro { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+	.intro > p { margin: 0; }
+	.arcade { grid-template-columns: repeat(4, 1fr); gap: 38px 26px; }
+	.arcade h3 { font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; } }
+</style>
+<script>
+(function () {
+	var page = document.documentElement, words = {
+		en: ["Brutus: Idle Arena", "Run a Roman gladiator school, feed the crowd and train a champion for the arena. An idle game for Android, coming soon to Google Play."],
+		es: ["Brutus: Arena Idle", "Dirige una escuela de gladiadores romana, da de comer al público y entrena a tu campeón para la arena. Un juego idle para Android, próximamente en Google Play."]
+	};
+	function asked() { var h = location.hash.slice(1); return words[h] ? h : ""; }
+	function speak(l) {
+		page.lang = l;
+		document.title = words[l][0];
+		document.querySelector("meta[name=description]").content = words[l][1];
+		document.querySelectorAll(".switch a").forEach(function (a) {
+			if (a.hash === "#" + l) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+		});
+	}
+	var first = asked();
+	(navigator.languages || [navigator.language || "en"]).some(function (n) {
+		var l = n.slice(0, 2).toLowerCase();
+		if (!first && words[l]) first = l;
+		return first;
+	});
+	speak(first || "en");
+	document.addEventListener("DOMContentLoaded", function () {
+		speak(page.lang);
+		document.querySelectorAll(".switch a").forEach(function (a) {
+			a.addEventListener("click", function (e) {
+				e.preventDefault();
+				history.replaceState(null, "", a.hash);
+				speak(a.hash.slice(1));
+			});
+		});
+	});
+	addEventListener("hashchange", function () { if (asked()) speak(asked()); });
+})();
+</script>
+<noscript><style>html:has(#es:target) .es { display: revert; } html:has(#es:target) .en { display: none; }</style></noscript>
+</head>
+<body>
+<span id="en"></span><span id="es"></span>
+
+<header class="bar">
+	<div class="wrap">
+		<span class="house">Duka Games</span>
+		<nav class="switch" aria-label="Language / Idioma"><a href="#en" hreflang="en" lang="en">English</a><a href="#es" hreflang="es" lang="es">Español</a></nav>
+	</div>
+	<div class="meander"></div>
+</header>
+
+<main>
+<section class="hero">
+	<div class="stage" aria-hidden="true">
+		<i class="sky far flip" style="--x:-1080;--y:-529;--w:1081;--h:530"></i>
+		<i class="sky" style="--x:0;--y:-529;--w:1081;--h:530"></i>
+		<i class="sky far flip" style="--x:1080;--y:-529;--w:1081;--h:530"></i>
+		<i class="side flip far" style="--x:-745;--y:0;--w:746;--h:1440"></i>
+		<i class="side far" style="--x:1079;--y:0;--w:746;--h:1440"></i>
+		<i class="sand flip far" style="--x:-745;--y:822;--w:746;--h:618"></i>
+		<i class="bowl" style="--x:0;--y:0;--w:1080;--h:1440"></i>
+		<img src="img/crowd-01.webp" alt="" class="hop flip far" style="--x:-825;--y:211;--w:525;--h:153;--d:0.09s">
+		<img src="img/crowd-02.webp" alt="" class="hop flip far" style="--x:-236;--y:210;--w:284;--h:154;--d:0.27s">
+		<img src="img/crowd-00.webp" alt="" class="hop flip far" style="--x:1025;--y:213;--w:285;--h:151;--d:0.66s">
+		<img src="img/crowd-01.webp" alt="" class="hop flip far" style="--x:1380;--y:211;--w:525;--h:153;--d:0.77s">
+		<img src="img/crowd-00.webp" alt="" class="hop" style="--x:-42;--y:213;--w:285;--h:151;--d:0.33s">
+		<img src="img/crowd-01.webp" alt="" class="hop" style="--x:269;--y:211;--w:525;--h:153;--d:0.42s">
+		<img src="img/crowd-02.webp" alt="" class="hop" style="--x:824;--y:210;--w:284;--h:154;--d:0.60s">
+		<img src="img/par-0-side.webp" alt="" class="flip far" style="--x:-739;--y:303;--w:740;--h:64">
+		<img src="img/par-0-side.webp" alt="" class="far" style="--x:1079;--y:303;--w:740;--h:64">
+		<img src="img/par-0.webp" alt="" class="" style="--x:0;--y:303;--w:1080;--h:64">
+		<img src="img/crowd-11.webp" alt="" class="hop flip far" style="--x:-787;--y:316;--w:487;--h:154;--d:0.15s">
+		<img src="img/crowd-12.webp" alt="" class="hop flip far" style="--x:-236;--y:308;--w:270;--h:162;--d:0.32s">
+		<img src="img/crowd-10.webp" alt="" class="hop flip far" style="--x:1045;--y:313;--w:265;--h:157;--d:0.72s">
+		<img src="img/crowd-11.webp" alt="" class="hop flip far" style="--x:1380;--y:316;--w:487;--h:154;--d:0.82s">
+		<img src="img/crowd-10.webp" alt="" class="hop" style="--x:5;--y:313;--w:265;--h:157;--d:0.39s">
+		<img src="img/crowd-11.webp" alt="" class="hop" style="--x:304;--y:316;--w:487;--h:154;--d:0.49s">
+		<img src="img/crowd-12.webp" alt="" class="hop" style="--x:829;--y:308;--w:270;--h:162;--d:0.65s">
+		<img src="img/par-1-side.webp" alt="" class="flip far" style="--x:-739;--y:409;--w:740;--h:64">
+		<img src="img/par-1-side.webp" alt="" class="far" style="--x:1079;--y:409;--w:740;--h:64">
+		<img src="img/par-1.webp" alt="" class="" style="--x:0;--y:409;--w:1080;--h:64">
+		<img src="img/crowd-21.webp" alt="" class="hop flip far" style="--x:-790;--y:414;--w:490;--h:166;--d:0.20s">
+		<img src="img/crowd-22.webp" alt="" class="hop flip far" style="--x:-236;--y:430;--w:276;--h:150;--d:0.37s">
+		<img src="img/crowd-20.webp" alt="" class="hop flip far" style="--x:1031;--y:416;--w:279;--h:164;--d:0.76s">
+		<img src="img/crowd-21.webp" alt="" class="hop flip far" style="--x:1380;--y:414;--w:490;--h:166;--d:0.87s">
+		<img src="img/crowd-20.webp" alt="" class="hop" style="--x:-13;--y:416;--w:279;--h:164;--d:0.44s">
+		<img src="img/crowd-21.webp" alt="" class="hop" style="--x:312;--y:414;--w:490;--h:166;--d:0.54s">
+		<img src="img/crowd-22.webp" alt="" class="hop" style="--x:821;--y:430;--w:276;--h:150;--d:0.70s">
+		<img src="img/par-2-side.webp" alt="" class="flip far" style="--x:-739;--y:519;--w:740;--h:64">
+		<img src="img/par-2-side.webp" alt="" class="far" style="--x:1079;--y:519;--w:740;--h:64">
+		<img src="img/par-2.webp" alt="" class="" style="--x:0;--y:519;--w:1080;--h:64">
+		<img src="img/crowd-31.webp" alt="" class="hop flip far" style="--x:-763;--y:523;--w:463;--h:169;--d:0.25s">
+		<img src="img/crowd-32.webp" alt="" class="hop flip far" style="--x:-236;--y:520;--w:285;--h:172;--d:0.42s">
+		<img src="img/crowd-30.webp" alt="" class="hop flip far" style="--x:1050;--y:532;--w:260;--h:160;--d:0.82s">
+		<img src="img/crowd-31.webp" alt="" class="hop flip far" style="--x:1380;--y:523;--w:463;--h:169;--d:0.92s">
+		<img src="img/crowd-30.webp" alt="" class="hop" style="--x:0;--y:532;--w:260;--h:160;--d:0.49s">
+		<img src="img/crowd-31.webp" alt="" class="hop" style="--x:312;--y:523;--w:463;--h:169;--d:0.59s">
+		<img src="img/crowd-32.webp" alt="" class="hop" style="--x:834;--y:520;--w:285;--h:172;--d:0.75s">
+		<img src="img/par-3-side.webp" alt="" class="flip far" style="--x:-739;--y:641;--w:740;--h:54">
+		<img src="img/par-3-side.webp" alt="" class="far" style="--x:1079;--y:641;--w:740;--h:54">
+		<img src="img/par-3.webp" alt="" class="" style="--x:0;--y:641;--w:1080;--h:54">
+		<img src="img/pulvinar.webp" alt="" class="" style="--x:401;--y:319;--w:278;--h:348">
+	</div>
+	<div class="duel" aria-hidden="true">
+		<i class="shade" style="--x:-505;--w:330"></i><i class="shade" style="--x:120;--w:430"></i>
+		<img class="foe" src="img/foe.webp" width="614" height="515" alt="">
+		<img class="brutus" src="img/brutus.webp" width="302" height="753" alt="">
+		<img class="spark" src="img/spark.svg" width="256" height="256" alt="">
+	</div>
+	<div class="vex"><div class="cloth">
+		<img class="emblem" src="img/emblem.webp" width="200" height="200" alt="">
+		<h1><img src="img/wordmark.webp" width="720" height="146" alt="Brutus"></h1>
+		<p><span class="en" lang="en">Run a Roman gladiator school, feed the crowd and train a champion for the arena.</span><span class="es" lang="es">Dirige una escuela de gladiadores romana, da de comer al público y entrena a tu campeón para la arena.</span></p>
+		<p class="soon"><span class="en" lang="en">Coming soon to Google Play</span><span class="es" lang="es">Próximamente en Google Play</span></p>
+	</div></div>
+</section>
+
+<section class="school light">
+	<div class="wrap two">
+		<div class="copy">
+			<h2><span class="en" lang="en">The crowd pays for everything</span><span class="es" lang="es">El público lo paga todo</span></h2>
+			<p><span class="en" lang="en">Spectators come to watch your men train. They queue at your shops, pay in coins and cheer. Every coin goes back into the school: better shops, more hands in the fields, the next plot of land.</span><span class="es" lang="es">Los espectadores vienen a ver entrenar a tus hombres. Hacen cola en tus tiendas, pagan en monedas y aplauden. Cada moneda vuelve a la escuela: mejores tiendas, más manos en los campos y la siguiente parcela.</span></p>
+			<p><span class="en" lang="en">Wheat, grapes and wood come in from your fields by mule cart. Keep the storehouse full and the queues keep moving. The school goes on earning while you are away.</span><span class="es" lang="es">El trigo, las uvas y la madera llegan de tus campos en carretas de mulas. Mantén lleno el almacén y las colas no se pararán. La escuela sigue ganando mientras no juegas.</span></p>
+		</div>
+		<img class="en shot " lang="en" src="img/shot-school-en.webp" width="540" height="960" alt="The school in Capua: two gladiators spar in the ring above a busy bakery and wine press." loading="lazy"><img class="es shot " lang="es" src="img/shot-school-es.webp" width="540" height="960" alt="La escuela en Capua: dos gladiadores entrenan en la arena, sobre una panadería y un lagar llenos de gente." loading="lazy">
+	</div>
+	<div class="grow"><div class="wrap">
+		<h3><span class="en" lang="en">One bakery, from stall to landmark</span><span class="es" lang="es">Una panadería, de puesto a monumento</span></h3>
+		<p><span class="en" lang="en">Levels 10, 25 and 50 double a shop's speed.</span><span class="es" lang="es">Los niveles 10, 25 y 50 duplican la velocidad de una tienda.</span></p></div>
+	<ul>
+			<li><img src="img/bakery-1.webp" width="340" height="260" alt="" loading="lazy"><b><span class="en" lang="en">Stall</span><span class="es" lang="es">Puesto</span></b> <span class="en" lang="en">Level 1</span><span class="es" lang="es">Nivel 1</span></li>
+			<li><img src="img/bakery-2.webp" width="340" height="260" alt="" loading="lazy"><b><span class="en" lang="en">Shop</span><span class="es" lang="es">Tienda</span></b> <span class="en" lang="en">Level 10</span><span class="es" lang="es">Nivel 10</span></li>
+			<li><img src="img/bakery-3.webp" width="340" height="380" alt="" loading="lazy"><b><span class="en" lang="en">Workshop</span><span class="es" lang="es">Taller</span></b> <span class="en" lang="en">Level 25</span><span class="es" lang="es">Nivel 25</span></li>
+			<li><img src="img/bakery-4.webp" width="340" height="420" alt="" loading="lazy"><b><span class="en" lang="en">Landmark</span><span class="es" lang="es">Monumento</span></b> <span class="en" lang="en">Top level</span><span class="es" lang="es">Nivel máximo</span></li>
+	</ul></div>
+</section>
+
+<section class="men light">
+	<div class="wrap copy">
+		<h2><span class="en" lang="en">Five kinds of gladiator</span><span class="es" lang="es">Cinco tipos de gladiador</span></h2>
+		<p><span class="en" lang="en">Three men step forward and you choose your first champion. Each has his own face, name and a skill he was born with. His type decides the skills he can learn and the weapons he favours.</span><span class="es" lang="es">Tres hombres dan un paso al frente y tú eliges a tu primer campeón. Cada uno tiene su cara, su nombre y una habilidad de nacimiento. Su tipo decide qué habilidades puede aprender y qué armas prefiere.</span></p>
+	</div>
+	<div class="scene">
+		<div class="floor" aria-hidden="true"><div class="stage">
+			<i class="side flip far" style="--x:-745;--y:0;--w:746;--h:1440"></i>
+			<i class="side far" style="--x:1079;--y:0;--w:746;--h:1440"></i>
+			<i class="sand flip far" style="--x:-745;--y:822;--w:746;--h:618"></i>
+			<i class="bowl" style="--x:0;--y:0;--w:1080;--h:1440"></i>
+		</div></div>
+		<ul class="line" tabindex="0">
+		<li>
+			<img src="img/murmillo.webp" width="283" height="525" alt="" loading="lazy">
+			<h3 class="plaque">Murmillo</h3>
+			<p><span class="en" lang="en">The brute: disarms, outlasts and wins the crowd.</span><span class="es" lang="es">El bruto: desarma, aguanta y se gana al público.</span></p>
+			<p class="arms"><span class="en" lang="en">Gladius and mace</span><span class="es" lang="es">Gladius y maza</span></p>
+		</li>
+		<li>
+			<img src="img/retiarius.webp" width="275" height="505" alt="" loading="lazy">
+			<h3 class="plaque">Retiarius</h3>
+			<p><span class="en" lang="en">The trickster: nets, steals and hurls.</span><span class="es" lang="es">El pícaro: enreda, roba y lanza.</span></p>
+			<p class="arms"><span class="en" lang="en">Trident and net</span><span class="es" lang="es">Tridente y red</span></p>
+		</li>
+		<li>
+			<img src="img/thraex.webp" width="265" height="523" alt="" loading="lazy">
+			<h3 class="plaque">Thraex</h3>
+			<p><span class="en" lang="en">The duellist: quick cuts and comebacks.</span><span class="es" lang="es">El duelista: cortes rápidos y remontadas.</span></p>
+			<p class="arms"><span class="en" lang="en">Sica and gladius</span><span class="es" lang="es">Sica y gladius</span></p>
+		</li>
+		<li>
+			<img src="img/hoplomachus.webp" width="286" height="522" alt="" loading="lazy">
+			<h3 class="plaque">Hoplomachus</h3>
+			<p><span class="en" lang="en">The lancer: reach, blocks and thrown spears.</span><span class="es" lang="es">El lancero: alcance, bloqueos y lanzas arrojadizas.</span></p>
+			<p class="arms"><span class="en" lang="en">Spear and trident</span><span class="es" lang="es">Lanza y tridente</span></p>
+		</li>
+		<li>
+			<img src="img/dimachaerus.webp" width="256" height="511" alt="" loading="lazy">
+			<h3 class="plaque">Dimachaerus</h3>
+			<p><span class="en" lang="en">The berserker: many weapons, big hits.</span><span class="es" lang="es">El berserker: muchas armas, golpes duros.</span></p>
+			<p class="arms"><span class="en" lang="en">Sica and mace</span><span class="es" lang="es">Sica y maza</span></p>
+		</li>
+		</ul>
+	</div>
+</section>
+
+<section class="fight">
+	<div class="wrap two">
+		<div class="copy">
+			<h2><span class="en" lang="en">Get him ready, then watch him fight</span><span class="es" lang="es">Prepáralo y míralo luchar</span></h2>
+			<p><span class="en" lang="en">Fights play themselves: combos, crits, stuns, weapons thrown, stolen and knocked from the hand. Watch at your own pace, speed them up or skip to the result.</span><span class="es" lang="es">Los combates se juegan solos: combos, críticos, aturdimientos y armas que se lanzan, se roban o saltan de la mano. Míralos a tu ritmo, acelera o salta al resultado.</span></p>
+			<ul class="kit">
+			<li><img src="img/i-forge.webp" width="150" height="150" alt="" loading="lazy"><h3><span class="en" lang="en">The forge</span><span class="es" lang="es">La forja</span></h3><p><span class="en" lang="en">The smith turns bronze into weapons, shields, helmets and armour, from common to legendary.</span><span class="es" lang="es">El herrero convierte el bronce en armas, escudos, cascos y armaduras, de comunes a legendarios.</span></p></li>
+			<li><img src="img/i-crate.webp" width="150" height="146" alt="" loading="lazy"><h3><span class="en" lang="en">The crates</span><span class="es" lang="es">Los cofres</span></h3><p><span class="en" lang="en">Every level offers two crates and you keep one: a weapon, a skill, a war beast or a permanent boost.</span><span class="es" lang="es">Cada nivel ofrece dos cofres y te quedas uno: un arma, una habilidad, una bestia de guerra o una mejora permanente.</span></p></li>
+			<li><img src="img/i-hound.webp" width="150" height="98" alt="" loading="lazy"><h3><span class="en" lang="en">The beasts</span><span class="es" lang="es">Las bestias</span></h3><p><span class="en" lang="en">A war hound, a dire wolf, a war bear or a shadow panther fights at his side.</span><span class="es" lang="es">Un perro de guerra, un lobo terrible, un oso de guerra o una pantera de las sombras lucha a su lado.</span></p></li>
+			<li><img src="img/i-amulet.webp" width="150" height="165" alt="" loading="lazy"><h3><span class="en" lang="en">The gods</span><span class="es" lang="es">Los dioses</span></h3><p><span class="en" lang="en">Four amulet sockets hold the gifts of Mars, Minerva, Jupiter and the rest.</span><span class="es" lang="es">Cuatro ranuras de amuletos guardan los dones de Marte, Minerva, Júpiter y los demás.</span></p></li>
+			</ul>
+		</div>
+		<div class="shots">
+			<img class="en shot " lang="en" src="img/shot-fight-en.webp" width="540" height="960" alt="A fight in the arena: Brutus, with his hound and his bear, lands a critical hit for 545." loading="lazy"><img class="es shot " lang="es" src="img/shot-fight-es.webp" width="540" height="960" alt="Un combate en la arena: Brutus, con su perro y su oso, da un golpe crítico de 545." loading="lazy">
+			<img class="en shot " lang="en" src="img/shot-armory-en.webp" width="540" height="960" alt="The Armory: the smith at his anvil, six pieces of gear and the Forge button." loading="lazy"><img class="es shot " lang="es" src="img/shot-armory-es.webp" width="540" height="960" alt="La armería: el herrero en su yunque, seis piezas de equipo y el botón Forjar." loading="lazy">
+		</div>
+	</div>
+</section>
+<div class="meander"></div>
+
+<section class="road light">
+	<div class="wrap">
+		<div class="slab copy intro">
+			<h2><span class="en" lang="en">Seven towns on the road to Rome</span><span class="es" lang="es">Siete ciudades en el camino a Roma</span></h2>
+			<p><span class="en" lang="en">Each town is a stage of three chapters. To close a chapter, your shops must reach its level and your champion must beat the guardian on the road. Every new town adds a shop.</span><span class="es" lang="es">Cada ciudad es una etapa de tres capítulos. Para cerrar un capítulo, tus tiendas tienen que llegar a su nivel y tu campeón tiene que vencer al guardián del camino. Cada ciudad nueva añade una tienda.</span></p>
+		</div>
+		<ul class="arcade">
+		<li>
+			<div class="arch"><img src="img/town-capua.webp" width="400" height="308" alt="" loading="lazy"></div>
+			<h3><b>I</b> Capua</h3>
+			<p><span class="en" lang="en">Bakery, wine press, souvenir stall</span><span class="es" lang="es">Panadería, lagar, puesto de recuerdos</span></p>
+		</li>
+		<li>
+			<div class="arch"><img src="img/town-nola.webp" width="400" height="308" alt="" loading="lazy"></div>
+			<h3><b>II</b> Nola</h3>
+			<p><span class="en" lang="en">Banner stall</span><span class="es" lang="es">Puesto de estandartes</span></p>
+		</li>
+		<li>
+			<div class="arch"><img src="img/town-pompeii.webp" width="400" height="308" alt="" loading="lazy"></div>
+			<h3><b>III</b> Pompeii</h3>
+			<p><span class="en" lang="en">Betting booth</span><span class="es" lang="es">Caseta de apuestas</span></p>
+		</li>
+		<li>
+			<div class="arch"><img src="img/town-herculaneum.webp" width="400" height="308" alt="" loading="lazy"></div>
+			<h3><b>IV</b> Herculaneum</h3>
+			<p><span class="en" lang="en">Olive press</span><span class="es" lang="es">Almazara</span></p>
+		</li>
+		<li>
+			<div class="arch"><img src="img/town-neapolis.webp" width="400" height="308" alt="" loading="lazy"></div>
+			<h3><b>V</b> Neapolis</h3>
+			<p><span class="en" lang="en">Fish grill</span><span class="es" lang="es">Parrilla de pescado</span></p>
+		</li>
+		<li>
+			<div class="arch"><img src="img/town-cumae.webp" width="400" height="308" alt="" loading="lazy"></div>
+			<h3><b>VI</b> Cumae</h3>
+			<p><span class="en" lang="en">Perfumery</span><span class="es" lang="es">Perfumería</span></p>
+		</li>
+		<li>
+			<div class="arch"><img src="img/town-baiae.webp" width="400" height="308" alt="" loading="lazy"></div>
+			<h3><b>VII</b> Baiae</h3>
+			<p><span class="en" lang="en">Bathhouse</span><span class="es" lang="es">Termas</span></p>
+		</li>
+		<li class="shut">
+			<div class="arch"><img src="img/town-rome.webp" width="400" height="308" alt="" loading="lazy"></div>
+			<h3><span class="en" lang="en">Rome</span><span class="es" lang="es">Roma</span></h3>
+			<p><span class="en" lang="en">Its gate is still shut</span><span class="es" lang="es">Su puerta sigue cerrada</span></p>
+		</li>
+		</ul>
+		<div class="slab after two">
+			<img class="en shot " lang="en" src="img/shot-road-en.webp" width="800" height="600" alt="The Expedition: the champion and his beasts walk the road to Neapolis under a smoking volcano." loading="lazy"><img class="es shot " lang="es" src="img/shot-road-es.webp" width="800" height="600" alt="La Expedición: el campeón y sus bestias van por el camino de Neapolis, bajo un volcán humeante." loading="lazy">
+			<div class="copy">
+				<p><span class="en" lang="en"><b>The Expedition.</b> Road duels for bronze and gear, then four guardians and a boss in every town.</span><span class="es" lang="es"><b>La Expedición.</b> Duelos en el camino por bronce y equipo, y después cuatro guardianes y un jefe en cada ciudad.</span></p>
+				<p><span class="en" lang="en"><b>The Arena.</b> Challenge rival schools for trophies and climb the ladder.</span><span class="es" lang="es"><b>La Arena.</b> Desafía a escuelas rivales por trofeos y sube en la clasificación.</span></p>
+				<p><span class="en" lang="en"><b>Every day.</b> A gift that grows with your streak and the Sibyl's chest of amulets. In December, Saturnalia: a week-long winter festival with its own market.</span><span class="es" lang="es"><b>Cada día.</b> Un regalo que crece con tu racha y el cofre de amuletos de la Sibila. En diciembre, Saturnalia: una fiesta de invierno de una semana con su propio mercado.</span></p>
+			</div>
+		</div>
+		<div class="slab before">
+			<h2><span class="en" lang="en">Before you play</span><span class="es" lang="es">Antes de jugar</span></h2>
+			<dl class="facts">
+			<div><dt><span class="en" lang="en">Price</span><span class="es" lang="es">Precio</span></dt><dd><span class="en" lang="en">Free to play. Optional purchases: gem packs, bundles, a festival pass and Remove Ads.</span><span class="es" lang="es">Gratis. Compras opcionales: packs de gemas, lotes, un pase de fiesta y Quitar Anuncios.</span></dd></div>
+			<div><dt><span class="en" lang="en">Ads</span><span class="es" lang="es">Anuncios</span></dt><dd><span class="en" lang="en">You choose when to watch a video for a reward. The game may also show ads between stages.</span><span class="es" lang="es">Tú eliges cuándo ver un vídeo a cambio de una recompensa. El juego también puede mostrar anuncios entre etapas.</span></dd></div>
+			<div><dt><span class="en" lang="en">Chance</span><span class="es" lang="es">Azar</span></dt><dd><span class="en" lang="en">Some chests hold random items. The game shows their odds before you buy.</span><span class="es" lang="es">Algunos cofres contienen objetos aleatorios. El juego muestra sus probabilidades antes de comprar.</span></dd></div>
+			<div><dt><span class="en" lang="en">Account</span><span class="es" lang="es">Cuenta</span></dt><dd><span class="en" lang="en">None needed. Signing in to Google Play Games is optional.</span><span class="es" lang="es">No hace falta. Iniciar sesión en Google Play Juegos es opcional.</span></dd></div>
+			<div><dt><span class="en" lang="en">Phone</span><span class="es" lang="es">Móvil</span></dt><dd><span class="en" lang="en">Android, in English and Spanish.</span><span class="es" lang="es">Android, en español y en inglés.</span></dd></div>
+			<div><dt><span class="en" lang="en">Age</span><span class="es" lang="es">Edad</span></dt><dd><span class="en" lang="en">16 and over.</span><span class="es" lang="es">Para mayores de 16 años.</span></dd></div>
+			</dl>
+		</div>
+	</div>
+</section>
+<div class="meander"></div>
+
+<section class="gate">
+	<div class="wrap">
+		<h2><span class="en" lang="en">The gates open soon</span><span class="es" lang="es">Las puertas se abren pronto</span></h2>
+		<p><span class="en" lang="en">Brutus is being tested now and is coming soon to Google Play.</span><span class="es" lang="es">Brutus está en pruebas y llegará pronto a Google Play.</span></p>
+		<img class="door" src="img/gate.webp" width="900" height="700" alt="" loading="lazy">
+		<p><span class="en" lang="en">Questions or ideas? Write to us.</span><span class="es" lang="es">¿Preguntas o ideas? Escríbenos.</span></p>
+		<p class="mail"><a href="mailto:dukagamesdev@gmail.com">dukagamesdev@gmail.com</a></p>
+	</div>
+	<footer>
+		<div class="wrap">
+			<ul>
+				<li class="en" lang="en"><a href="privacy/#en">Privacy policy</a></li><li class="es" lang="es"><a href="privacy/#es">Política de privacidad</a></li>
+				<li class="en" lang="en"><a href="terms/#en">Terms of service</a></li><li class="es" lang="es"><a href="terms/#es">Condiciones del servicio</a></li>
+			</ul>
+			<p>© 2026 Duka Games. <span class="en" lang="en">Google Play is a trademark of Google LLC.</span><span class="es" lang="es">Google Play es una marca comercial de Google LLC.</span></p>
+			<p><span class="en" lang="en">Fonts</span><span class="es" lang="es">Tipografías</span>: <a href="fonts/OFL-Cinzel.txt">Cinzel</a>, <a href="fonts/OFL-Nunito.txt">Nunito</a></p>
+		</div>
+	</footer>
+</section>
+</main>
+</body>
+</html>
