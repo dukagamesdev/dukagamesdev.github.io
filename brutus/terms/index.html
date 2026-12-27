@@ -23,9 +23,8 @@
   * Product names (Remove ads, The Emperor's bundle, Starter pack, Patron's seal, Steward, the
     Saturnalia pass and jar) must match PLAY_PRODUCTS.md; the menu names (Settings, Restore
     purchases, Licences) must match ui/settings_sheet.gd.
-  * THE LADDER (section 7) is Google Play Games' while the player is signed in, else the practice board
-    of computer gladiators (net/ladder_client.gd). THE ARENA has computer rivals only: if a build fills
-    deploy.cfg [firebase], rewrite section 7 (other players see your champion) before that upload.
+  * THE LADDER AND THE ARENA (section 7) show other players' champions since 0.1.9 (net/pvp_client.gd,
+    net/world_board.gd); a signed-in player's scores also go to Google Play Games' leaderboards.
   * Publish signed in as dukagamesdev: store/terms/index.html -> brutus/terms/index.html in
     dukagamesdev/dukagamesdev.github.io (https://dukagamesdev.github.io/brutus/terms/), next to
     ../privacy/, before the release build ships (deploy.cfg's terms_url already points there,
@@ -54,7 +53,7 @@
 <!-- ======================================================================= -->
 <section id="es">
 <h1>Condiciones del servicio · Brutus</h1>
-<p class="muted">Duka Games · Última actualización: 26 de diciembre de 2026</p>
+<p class="muted">Duka Games · Última actualización: 27 de diciembre de 2026</p>
 
 <p>Estas condiciones regulan el uso de Brutus: Arena Idle, un juego gratuito para Android. Al instalarlo o jugar aceptas estas condiciones; si no estás de acuerdo, no uses el juego. Están escritas para ser claras: si algo no lo está, escríbenos.</p>
 
@@ -84,7 +83,7 @@
 <p>El juego es gratuito porque muestra anuncios de Google AdMob. Los vídeos con recompensa solo los ves si tú lo eliges; la recompensa se entrega cuando el vídeo termina, y hay un número máximo de vídeos al día. Si no hay ningún vídeo disponible, no pierdes nada y puedes intentarlo más tarde; no garantizamos que siempre haya anuncios. Más adelante en la campaña, el juego puede mostrar anuncios entre etapas y al volver a él. Comprar <em>Quitar anuncios</em> o <em>El lote del emperador</em> elimina esos anuncios; los vídeos con recompensa siguen disponibles si quieres verlos. El contenido de los anuncios es responsabilidad de sus anunciantes y de Google.</p>
 
 <h2>7. La Arena y la clasificación</h2>
-<p>En Android, las escuelas rivales de la Arena las controla el juego. Si has iniciado sesión en Google Play Juegos, la clasificación es la suya: el juego envía allí tus puntuaciones y los demás jugadores ven junto a ellas tu nombre de Google Play Juegos (consulta la política de privacidad). Si no, a los gladiadores de la clasificación los controla el juego y se calcula en tu dispositivo. No se envía nada a ningún servidor nuestro. Tu campeón empieza con un nombre generado por el juego y puedes cambiarlo. Los puestos, trofeos y temporadas de la clasificación son solo parte del juego, no dan ningún premio con valor real y pueden reiniciarse. Si en una actualización abrimos la Arena a los campeones de otros jugadores, actualizaremos antes estas condiciones y la política de privacidad.</p>
+<p>En la Arena luchas contra los campeones de otros jugadores y contra rivales que controla el juego. Cada combate se juega en tu dispositivo contra una copia del otro campeón: su dueño no está jugando en ese momento y no pierde nada. La clasificación reúne los campeones de los jugadores. Los demás ven tu campeón con un nombre y una escuela generados por el juego, nunca con los que tú escribas, y puedes dejar de mostrarlo en Ajustes, con «Mostrar mi campeón a otros jugadores» (consulta la política de privacidad). Sin conexión, el juego controla a los rivales y a los gladiadores de la clasificación. Si has iniciado sesión en Google Play Juegos, el juego envía además tus puntuaciones a las clasificaciones de Google, donde los demás jugadores ven tu nombre de Google Play Juegos. Los puestos, trofeos y temporadas de la clasificación son solo parte del juego, no dan ningún premio con valor real y pueden reiniciarse. Podemos retirar de la Arena y de la clasificación los campeones falsos o manipulados.</p>
 
 <h2>8. Festivales</h2>
 <p>Los festivales (como las Saturnales) duran unas fechas fijas que el juego ya conoce. Lo que ganes o compres para un festival (su pase, su tarro y su moneda) es de ese festival: cuando acaba, el juego te entrega las recompensas que ya hayas ganado, y su moneda y su mercado desaparecen. El pase y el tarro de un festival no se restauran si reinstalas el juego durante el festival. Podemos cambiar, aplazar o cancelar un festival; si lo cancelamos después de que hayas comprado su pase o su tarro, escríbenos.</p>
@@ -117,7 +116,7 @@
 <!-- ======================================================================= -->
 <section id="en" lang="en">
 <h1>Terms of Service · Brutus</h1>
-<p class="muted">Duka Games · Last updated: 26 December 2026</p>
+<p class="muted">Duka Games · Last updated: 27 December 2026</p>
 
 <p>These terms govern your use of Brutus: Idle Arena, a free Android game. By installing or playing it you accept these terms; if you do not agree, do not use the game. They are meant to be plain: if something is unclear, write to us.</p>
 
@@ -147,7 +146,7 @@
 <p>The game is free because it shows Google AdMob ads. You watch a rewarded video only if you choose to; its reward is given when the video finishes, and there is a daily limit on videos. If no video is available, you lose nothing and can try again later; we do not guarantee that ads are always available. Later in the campaign the game may show ads between stages and when you return to it. Buying <em>Remove ads</em> or <em>The Emperor's bundle</em> removes those ads; rewarded videos stay available if you want them. Ad content is the responsibility of the advertisers and Google.</p>
 
 <h2>7. The Arena and the ladder</h2>
-<p>On Android, the Arena's rival schools are controlled by the game. If you are signed in to Google Play Games, the ladder is theirs: the game sends your scores there, and other players see your Google Play Games name beside them (see the privacy policy). If not, the ladder's gladiators are controlled by the game and it is worked out on your device. Nothing is sent to any server of ours. Your champion starts with a name made by the game, and you can change it. Ladder ranks, trophies and seasons are part of the game only, carry no prize of real-world value and may be reset. If an update opens the Arena to other players' champions, we will update these terms and the privacy policy first.</p>
+<p>In the Arena you fight other players' champions and rivals controlled by the game. Each fight is played on your device against a copy of the other champion: its owner is not playing at that moment and loses nothing. The ladder ranks the players' champions. Others see your champion under a name and a school made by the game, never the ones you type, and you can stop showing it in Settings, with "Show my champion to other players" (see the privacy policy). Without a connection, the game controls the rivals and the ladder's gladiators. If you are signed in to Google Play Games, the game also sends your scores to Google's leaderboards, where other players see your Google Play Games name. Ladder ranks, trophies and seasons are part of the game only, carry no prize of real-world value and may be reset. We may remove fake or tampered champions from the Arena and the ladder.</p>
 
 <h2>8. Festivals</h2>
 <p>Festivals (such as the Saturnalia) run on fixed dates the game already knows. What you earn or buy for a festival (its pass, its jar and its currency) belongs to that festival: when it ends, the game pays you the rewards you have already earned, and its currency and market are removed. A festival's pass and jar are not restored if you reinstall the game during the festival. We may change, postpone or cancel a festival; if we cancel one after you bought its pass or jar, write to us.</p>
